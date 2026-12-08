@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SpineProgress from '../components/SpineProgress.astro';
+
+const faqs = [
+  {
+    question: 'What should I expect at my first visit?',
+    answer:
+      'Your first visit includes a thorough examination to understand your health history and current concerns. Our doctors will explain their findings clearly and develop an individualized treatment plan tailored to your goals. Our adjustments are gentle — we work with your body, not against it.',
+  },
+  {
+    question: 'Are chiropractic adjustments safe and gentle?',
+    answer:
+      'Yes. We emphasize safe, gentle, and precise spinal adjustments tailored to each patient\'s age, comfort level, and condition — from infants and children to expectant mothers and older adults.',
+  },
+  {
+    question: 'What chiropractic techniques do your doctors use?',
+    answer:
+      'Our doctors provide individualized, whole-family chiropractic care tailored to each patient\'s needs, including the Gonstead technique — a specific approach focused on thorough spinal analysis and precise adjustments.',
+  },
+  {
+    question: 'What services do you offer besides chiropractic care?',
+    answer:
+      'In addition to chiropractic adjustments, Frey Clinic of Chiropractic offers acupuncture with Dr. Christopher Peters, therapeutic massage therapy with Licensed Massage Therapist Frenchessica Till (LMT), the doctor-supervised ChiroThin weight loss program, pediatric and prenatal chiropractic care, and ongoing wellness care.',
+  },
+  {
+    question: 'How does massage therapy work alongside chiropractic care?',
+    answer:
+      'Tight or strained muscles can pull vertebrae out of alignment and limit mobility. Working closely with our chiropractors, our Licensed Massage Therapist applies targeted soft-tissue techniques to ease muscle tension, support injury recovery, and help your chiropractic adjustments hold longer.',
+  },
+  {
+    question: 'Is chiropractic care safe during pregnancy and for children?',
+    answer:
+      'Yes. Our chiropractors are experienced in both prenatal and pediatric care. For expectant mothers, we use specialized tables and gentle techniques to ease back and pelvic discomfort. For children, adjustments use very light, age-appropriate pressure to support healthy development.',
+  },
+  {
+    question: 'What does an acupuncture session feel like?',
+    answer:
+      'Sessions begin with a brief consultation to discuss your concerns. The sterile needles used are extremely thin, so most patients feel minimal sensation during insertion. Appointments typically last 20 to 40 minutes, and many patients find the experience deeply relaxing.',
+  },
+  {
+    question: 'What conditions do you commonly treat?',
+    answer:
+      'We help patients with back pain, neck pain, headaches and migraines, sciatica, scoliosis, disc injuries, whiplash, shoulder pain, arm and leg pain, carpal tunnel syndrome, vertigo, and work-related injuries.',
+  },
+  {
+    question: 'What are your office hours and where are you located?',
+    answer:
+      'We are located at 390 Independence Dr, Napoleon, OH 43545. Our office is open Monday through Thursday from 8:45am to 11:30am and 1:30pm to 5:30pm, and closed Friday through Sunday.',
+  },
+  {
+    question: 'How do I schedule an appointment or ask about insurance?',
+    answer:
+      'You can request an appointment online through our scheduling page or call our office directly at (419) 592-7966 during office hours. Our front desk team will be happy to answer questions about insurance, new-patient visits, and available appointment times.',
+  },
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "name": "Frequently Asked Questions | Frey Clinic of Chiropractic",
+  "description": "Answers to common questions about chiropractic care, acupuncture, massage therapy, office hours, and first visits at Frey Clinic of Chiropractic in Napoleon, OH.",
+  "url": "https://www.freychiropractic.com/faq/",
+  "isPartOf": { "@id": "https://www.freychiropractic.com/#website" },
+  "mainEntity": faqs.map((item) => ({
+    "@type": "Question",
+    "name": item.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": item.answer,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title="FAQ"
+  description="Frequently asked questions about chiropractic care, acupuncture, massage therapy, first visits, and office hours at Frey Clinic of Chiropractic in Napoleon, OH."
+  schema={schema}
+>
+  <Header slot="header" />
+
+  <section class="page-header">
+    <div class="container">
+      <h1 class="reveal">Frequently Asked Questions</h1>
+      <span class="page-header__accent reveal"></span>
+      <p class="reveal reveal-delay-1" style="max-width:36rem;">
+        Have questions about chiropractic care, massage therapy, acupuncture, or your first visit? Here are answers to what patients ask us most often.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="faq-list">
+        {faqs.map((item, idx) => (
+          <details class="faq-item reveal" open={idx === 0}>
+            <summary class="faq-item__question">
+              <span>{item.question}</span>
+              <span class="faq-item__icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-item__answer">
+              <p>{item.answer}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+
+      <hr class="rule" />
+
+      <div class="reveal" style="max-width:42rem;">
+        <h2>Still have questions?</h2>
+        <hr class="rule rule--accent" style="margin-block:var(--sp-4);" />
+        <p>
+          Our team is always happy to talk through your questions about care for you or your family. Give us a call at <a href="tel:4195927966" class="link-draw" style="font-weight:600;">(419) 592-7966</a> or stop by our office in Napoleon.
+        </p>
+        <div style="display:flex; gap:var(--sp-4); flex-wrap:wrap; margin-top:var(--sp-5);">
+          <a href="/services/" class="btn btn--outline">Explore Services</a>
+          <a href="/conditions/" class="btn btn--outline">Conditions We Treat</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container reveal">
+      <h2>Ready to schedule your visit?</h2>
+      <p>We welcome new patients and look forward to helping you feel your best.</p>
+      <a href="/schedule/" class="btn btn--arrow">Schedule an Appointment</a>
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+  <SpineProgress slot="spine" />
+</BaseLayout>
